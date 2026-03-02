@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>Test API Login</h1>
+    <button id="testLogin">Test Login API</button>
+    <div id="result"></div>
+
+    <script>
+    document.getElementById('testLogin').addEventListener('click', async function() {
+        const resultDiv = document.getElementById('result');
+        
+        try {
+            const response = await fetch('/Quanly/public/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    username: 'admin',
+                    password: 'admin123'
+                })
+            });
+
+            console.log('Response status:', response.status);
+            console.log('Response headers:', [...response.headers.entries()]);
+            
+            const contentType = response.headers.get('content-type');
+            console.log('Content-Type:', contentType);
+            
+            const responseText = await response.text();
+            console.log('Raw response:', responseText);
+            
+            resultDiv.innerHTML = `
+                <h3>Response Status: ${response.status}</h3>
+                <h3>Content-Type: ${contentType}</h3>
+                <h3>Raw Response:</h3>
+                <pre>${responseText}</pre>
+            `;
+            
+            // Try to parse as JSON
+            try {
+                const data = JSON.parse(responseText);
+                resultDiv.innerHTML += `
+                    <h3>Parsed JSON:</h3>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (parseError) {
+                resultDiv.innerHTML += `
+                    <h3>JSON Parse Error:</h3>
+                    <pre>${parseError.message}</pre>
+                `;
+            }
+            
+        } catch (error) {
+            console.error('Fetch error:', error);
+            resultDiv.innerHTML = `<h3>Fetch Error:</h3><pre>${error.message}</pre>`;
+        }
+    });
+    </script>
+</body>
+</html>

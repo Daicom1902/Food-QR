@@ -1,0 +1,94 @@
+/* Categories Management Styles */
+.category-stats {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.category-stats .stat-item {
+    text-align: center;
+}
+
+.category-stats .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+}
+
+.category-stats .stat-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.category-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e3e6f0;
+    border-radius: 0.35rem;
+}
+
+.category-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    border-color: #5a5c69;
+}
+
+/* Category specific styles - action buttons and table styles moved to admin-common.css */
+
+.category-name {
+    font-weight: 600;
+    color: #5a5c69;
+}
+
+.category-description {
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.category-description.empty {
+    font-style: italic;
+    opacity: 0.7;
+}
+
+.menu-count-badge {
+    background: linear-gradient(135deg, #36b9cc, #2c9faf);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+}
+
+.menu-count-badge.zero {
+    background: #e74a3b;
+}
+
+/* Button styles moved to admin-common.css */
+
+/* Common styles moved to admin-common.css */
+
+/* Category-specific responsive design */
+@media (max-width: 768px) {
+    .category-stats {
+        padding: 1rem;
+    }
+    
+    .category-stats .stat-number {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .table-responsive {
+        border: none;
+    }
+    
+    .table-responsive .table {
+        margin-bottom: 0;
+    }
+}

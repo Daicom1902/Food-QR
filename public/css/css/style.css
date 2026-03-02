@@ -1,0 +1,333 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f6f9;
+    padding-top: 80px; /* Height of fixed navbar (adjusted for larger logo) */
+}
+
+/* Navbar adjustments for larger logo */
+.navbar {
+    min-height: 90px;
+}
+.navbar .navbar-brand {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 35px; /* move brand slightly to the right */
+}
+.navbar-brand .navbar-logo {
+    height: 65px;
+    width: auto;
+}
+
+/* Responsive: smaller logo on mobile */
+@media (max-width: 575.98px) {
+    body { padding-top: 56px; }
+    .navbar { min-height: 56px; }
+    .navbar-brand .navbar-logo { height: 48px; }
+    .navbar .navbar-brand { padding-left: 16px; }
+}
+
+/* Desktop Sidebar */
+.sidebar {
+    background: linear-gradient(180deg, #007bff, #0056b3) !important;
+    min-height: calc(100vh - 80px);
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 250px;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 4px 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Mobile Offcanvas Sidebar */
+.offcanvas.offcanvas-start {
+    width: 290px;
+}
+
+.offcanvas-body.bg-dark {
+    background: linear-gradient(180deg, #212529, #343a40) !important;
+}
+
+.offcanvas-body .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 4px 12px;
+    transition: all 0.3s ease;
+}
+
+.offcanvas-body .nav-link:hover,
+.offcanvas-body .nav-link.active {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+}
+
+/* Main Content */
+.main-content {
+    padding-top: 20px;
+    min-height: calc(100vh - 80px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .sidebar {
+        display: none; /* Hide desktop sidebar on mobile */
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        margin-left: 250px;
+        width: calc(100% - 250px);
+    }
+}
+
+/* Navbar responsive */
+@media (max-width: 575.98px) {
+    .navbar-brand span {
+        font-size: 0.9rem;
+    }
+}
+
+.loader {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+}
+
+.loader::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 16px solid #f3f3f3;
+    border-top: 16px solid #3498db;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.menu-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.menu-img-placeholder {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    color: #999;
+}
+
+.menu-img-placeholder i {
+    font-size: 24px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    background: #f8f9fa;
+}
+
+.badge {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1050;
+}
+#qrPreview canvas {
+    border: 8px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#qrPreview {
+    transition: transform 0.2s ease;
+}
+
+#qrPreview:hover {
+    transform: scale(1.05);
+}
+
+.modal-content {
+    border-radius: 16px;
+    overflow: hidden;
+}
+.menu-img {
+    width: 120px;          /* Tăng từ ~60px lên 120px */
+    height: 120px;         /* Chiều cao bằng chiều rộng để vuông */
+    object-fit: cover;     /* Cắt ảnh vừa khung không bị méo */
+    border-radius: 8px;    /* Bo góc đẹp hơn */
+    border: 2px solid #e0e0e0;  /* Viền nhẹ */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);  /* Đổ bóng nhẹ */
+    transition: transform 0.2s ease;  /* Hiệu ứng hover */
+    cursor: pointer;       /* Con trỏ chuột khi hover */
+}
+
+/* Hiệu ứng khi hover vào ảnh */
+.menu-img:hover {
+    transform: scale(1.05);  /* Phóng to 5% khi hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);  /* Bóng đậm hơn */
+    z-index: 10;
+}
+
+/* Placeholder khi không có ảnh */
+.menu-img-placeholder {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    border-radius: 8px;
+    border: 2px dashed #ccc;
+    color: #999;
+    font-size: 32px;  /* Icon to hơn */
+}
+
+/* Preview ảnh trong modal */
+#menuImagePreview {
+    max-width: 100%;
+    max-height: 300px;    /* Tăng chiều cao preview */
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Điều chỉnh cột ảnh trong bảng */
+#menuTable thead th:first-child,
+#menuTable tbody td:first-child {
+    width: 140px;         /* Tăng độ rộng cột ảnh */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Responsive - màn hình nhỏ */
+@media (max-width: 768px) {
+    .menu-img,
+    .menu-img-placeholder {
+        width: 80px;      /* Nhỏ hơn trên mobile */
+        height: 80px;
+    }
+    
+    .menu-img-placeholder {
+        font-size: 24px;
+    }
+}
+
+/* Modal xem ảnh to (khi click vào ảnh) */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    cursor: pointer;
+}
+
+.image-modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+.image-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.image-modal-close:hover {
+    color: #bbb;
+}
+
+/* Animation khi mở modal */
+@keyframes zoom {
+    from {transform: translate(-50%, -50%) scale(0)}
+    to {transform: translate(-50%, -50%) scale(1)}
+}
+
+.image-modal-content {
+    animation-name: zoom;
+    animation-duration: 0.3s;
+}

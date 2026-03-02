@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester - QR Ordering System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .test-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-card h2::before {
+            content: '🔧';
+        }
+
+        .test-button {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .test-button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .loading {
+            text-align: center;
+            color: #667eea;
+            padding: 10px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 API Tester</h1>
+
+        <div class="info">
+            <h3>📌 Base URL</h3>
+            <code id="baseUrl">http://localhost/Quanly/public/api/</code>
+        </div>
+
+        <div class="test-grid">
+            <!-- Authentication Tests -->
+            <div class="test-card">
+                <h2>Authentication</h2>
+                <button class="test-button" onclick="testLogin()">🔐 Test Login</button>
+                <button class="test-button" onclick="testLogout()">🚪 Test Logout</button>
+                <button class="test-button" onclick="testGetMe()">👤 Get Current User</button>
+                <div id="auth-result"></div>
+            </div>
+
+            <!-- Menu Tests -->
+            <div class="test-card">
+                <h2>Menu</h2>
+                <button class="test-button" onclick="testGetMenu()">📋 Get All Menu</button>
+                <button class="test-button" onclick="testCreateMenu()">➕ Create Menu Item</button>
+                <button class="test-button" onclick="testSearchMenu()">🔍 Search Menu</button>
+                <div id="menu-result"></div>
+            </div>
+
+            <!-- Tables Tests -->
+            <div class="test-card">
+                <h2>Tables</h2>
+                <button class="test-button" onclick="testGetTables()">🪑 Get All Tables</button>
+                <button class="test-button" onclick="testCreateTable()">➕ Create Table</button>
+                <div id="tables-result"></div>
+            </div>
+
+            <!-- Orders Tests -->
+            <div class="test-card">
+                <h2>Orders</h2>
+                <button class="test-button" onclick="testGetOrders()">📦 Get All Orders</button>
+                <button class="test-button" onclick="testCreateOrder()">➕ Create Order</button>
+                <button class="test-button" onclick="testGetReport()">📊 Get Report</button>
+                <div id="orders-result"></div>
+            </div>
+
+            <!-- Users Tests -->
+            <div class="test-card">
+                <h2>Users</h2>
+                <button class="test-button" onclick="testGetUsers()">👥 Get All Users</button>
+                <button class="test-button" onclick="testCreateUser()">➕ Create User</button>
+                <button class="test-button" onclick="testSearchUser()">🔍 Search User</button>
+                <div id="users-result"></div>
+            </div>
+
+            <!-- Settings Tests -->
+            <div class="test-card">
+                <h2>Settings</h2>
+                <button class="test-button" onclick="testGetSettings()">⚙️ Get Settings</button>
+                <button class="test-button" onclick="testUpdateSettings()">💾 Update Settings</button>
+                <div id="settings-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Quanly/public/js/api-config.js"></script>
+    <script>
+        function showResult(elementId, data, isError = false) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="result ${isError ? 'error' : 'success'}">${JSON.stringify(data, null, 2)}</div>`;
+        }
+
+        function showLoading(elementId) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '<div class="loading">Loading<span class="spinner"></span></div>';
+        }
+
+        // Authentication Tests
+        async function testLogin() {
+            showLoading('auth-result');
+            try {
+                const result = await APIClient.post(API.AUTH.LOGIN, {
+                    tendangnhap: 'admin',
+                    password: '123456'
+                });
+                showResult('auth-result', result);
+            } catch (error) {
+                showResult('auth-result', { error: error.message }, true);
+            }
+        }
+
+        async function testLogout() {
+            showLoading('auth-result');
+            try {
+                const result = await APIClient.post(API.AUTH.LOGOUT);
+                showResult('auth-result', result);
+            } catch (error) {
+                showResult('auth-result', { error: error.message }, true);
+            }
+        }
+
+        async function testGetMe() {
+            showLoading('auth-result');
+            try {
+                const result = await APIClient.get(API.AUTH.ME);
+                showResult('auth-result', result);
+            } catch (error) {
+                showResult('auth-result', { error: error.message }, true);
+            }
+        }
+
+        // Menu Tests
+        async function testGetMenu() {
+            showLoading('menu-result');
+            try {
+                const result = await APIClient.get(API.MENU.LIST);
+                showResult('menu-result', result);
+            } catch (error) {
+                showResult('menu-result', { error: error.message }, true);
+            }
+        }
+
+        async function testCreateMenu() {
+            showLoading('menu-result');
+            try {
+                const result = await APIClient.post(API.MENU.CREATE, {
+                    name: 'Test Menu Item',
+                    category_id: 1,
+                    price: 50000,
+                    description: 'Test description'
+                });
+                showResult('menu-result', result);
+            } catch (error) {
+                showResult('menu-result', { error: error.message }, true);
+            }
+        }
+
+        async function testSearchMenu() {
+            showLoading('menu-result');
+            try {
+                const result = await APIClient.get(API.MENU.SEARCH + '?q=phở');
+                showResult('menu-result', result);
+            } catch (error) {
+                showResult('menu-result', { error: error.message }, true);
+            }
+        }
+
+        // Tables Tests
+        async function testGetTables() {
+            showLoading('tables-result');
+            try {
+                const result = await APIClient.get(API.TABLES.LIST);
+                showResult('tables-result', result);
+            } catch (error) {
+                showResult('tables-result', { error: error.message }, true);
+            }
+        }
+
+        async function testCreateTable() {
+            showLoading('tables-result');
+            try {
+                const result = await APIClient.post(API.TABLES.CREATE, {
+                    BANSO: 'Test Table ' + Date.now(),
+                    SUCCHUA: 4,
+                    TRANGTHAI: 'trống',
+                    QRCODE: 'test_qr'
+                });
+                showResult('tables-result', result);
+            } catch (error) {
+                showResult('tables-result', { error: error.message }, true);
+            }
+        }
+
+        // Orders Tests
+        async function testGetOrders() {
+            showLoading('orders-result');
+            try {
+                const result = await APIClient.get(API.ORDERS.LIST);
+                showResult('orders-result', result);
+            } catch (error) {
+                showResult('orders-result', { error: error.message }, true);
+            }
+        }
+
+        async function testCreateOrder() {
+            showLoading('orders-result');
+            try {
+                const result = await APIClient.post(API.ORDERS.CREATE, {
+                    table_id: 1,
+                    items: [
+                        { menu_id: 1, quantity: 2 }
+                    ]
+                });
+                showResult('orders-result', result);
+            } catch (error) {
+                showResult('orders-result', { error: error.message }, true);
+            }
+        }
+
+        async function testGetReport() {
+            showLoading('orders-result');
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const weekAgo = new Date(Date.now() - 7*24*60*60*1000).toISOString().split('T')[0];
+                const result = await APIClient.get(`${API.ORDERS.REPORT}?start=${weekAgo}&end=${today}`);
+                showResult('orders-result', result);
+            } catch (error) {
+                showResult('orders-result', { error: error.message }, true);
+            }
+        }
+
+        // Users Tests
+        async function testGetUsers() {
+            showLoading('users-result');
+            try {
+                const result = await APIClient.get(API.USERS.LIST);
+                showResult('users-result', result);
+            } catch (error) {
+                showResult('users-result', { error: error.message }, true);
+            }
+        }
+
+        async function testCreateUser() {
+            showLoading('users-result');
+            try {
+                const result = await APIClient.post(API.USERS.CREATE, {
+                    name: 'testuser' + Date.now(),
+                    password: '123456',
+                    email: 'test@example.com',
+                    role: 'Nhân viên',
+                    status: 'Mở'
+                });
+                showResult('users-result', result);
+            } catch (error) {
+                showResult('users-result', { error: error.message }, true);
+            }
+        }
+
+        async function testSearchUser() {
+            showLoading('users-result');
+            try {
+                const result = await APIClient.get(API.USERS.SEARCH + '?q=admin');
+                showResult('users-result', result);
+            } catch (error) {
+                showResult('users-result', { error: error.message }, true);
+            }
+        }
+
+        // Settings Tests
+        async function testGetSettings() {
+            showLoading('settings-result');
+            try {
+                const result = await APIClient.get(API.SETTINGS.GET);
+                showResult('settings-result', result);
+            } catch (error) {
+                showResult('settings-result', { error: error.message }, true);
+            }
+        }
+
+        async function testUpdateSettings() {
+            showLoading('settings-result');
+            try {
+                const result = await APIClient.put(API.SETTINGS.UPDATE, {
+                    restaurant_name: 'Test Restaurant',
+                    tax_rate: 10,
+                    service_fee: 5
+                });
+                showResult('settings-result', result);
+            } catch (error) {
+                showResult('settings-result', { error: error.message }, true);
+            }
+        }
+
+        // Display current base URL
+        document.getElementById('baseUrl').textContent = API_BASE_URL;
+    </script>
+</body>
+</html>
